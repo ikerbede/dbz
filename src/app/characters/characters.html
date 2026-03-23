@@ -1,1 +1,18 @@
-<p>characters works!</p>
+<section class="character-list-container">
+    <ul>
+        @for (character of characters(); track character.id) {
+        <li [class.active]="character.id === selectedCharacter()?.id" (click)="showDetails(character)">
+            <img [src]="character.image" height="100" />
+            <p>{{ character.name }}</p>
+            <p>Ki: {{ character.ki }}</p>
+            <p>Max Ki: {{ character.maxKi }}</p>
+            <p>{{ character.affiliation }}</p>
+        </li>
+        }
+    </ul>
+</section>
+<section class="selected-character-container">
+    @if (selectedCharacter(); as selectedCharacter) {
+    <app-character-details [character]="selectedCharacter" />
+    }
+</section>
