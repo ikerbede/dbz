@@ -17,6 +17,7 @@ export class CharactersComponent {
       .subscribe((response) => {
         this.characters.set(response.items);
       });
+      
   }
 }
 
