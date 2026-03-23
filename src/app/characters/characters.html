@@ -1,0 +1,32 @@
+<div class="pagination">
+  <button (click)="changerPage(-1)" [disabled]="pageActuelle() === 1">Précédent</button>
+  <span>Page {{ pageActuelle() }}</span>
+  <button (click)="changerPage(1)">Suivant</button>
+</div>
+
+<div class="characters-container">
+  @for (character of characters$ | async; track character.id) {
+    <div class="character-card">
+      
+      <div class="card-left">
+        <img [src]="character.image" [alt]="character.name" class="character-image" />
+        <h3 class="character-name">{{ character.name }}</h3>
+        <p class="character-gender">{{ character.gender }}</p>
+      </div>
+
+      <div class="card-right">
+        <p><strong>Race:</strong> {{ character.race }}</p>
+        <p><strong>Ki:</strong> {{ character.ki }}</p>
+        <p><strong>Max Ki:</strong> {{ character.maxKi }}</p>
+        <p><strong>Affiliation:</strong> {{ character.affiliation }}</p>
+        <div class="description">
+          {{ character.description }}
+        </div>
+      </div>
+
+    </div>
+  }
+</div>
+
+
+        
