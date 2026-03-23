@@ -1,1 +1,8 @@
 <h1>Dragon Ball Z</h1>
+@if (characters().length) {
+<app-characters [characters]="characters()" />
+} @else {
+<section class="no-results-container">
+    <p>No results found</p>
+</section>
+}
