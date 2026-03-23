@@ -13,7 +13,7 @@ export class CharactersComponent {
   characters = signal<Character[]>([]);
   constructor() {
     this.http
-      .get<{ items: Character[] }>('https://dragonball-api.com/api/characters')
+      .get<{ items: Character[] }>('https://dragonball-api.com/api/characters?limit=100')
       .subscribe((response) => {
         this.characters.set(response.items);
       });
