@@ -1,0 +1,30 @@
+<div class="container">
+  
+  @if (selectedCharacter(); as char) {
+    <div class="detail-view">
+      <button (click)="backToList()">← Retour à la liste</button>
+      
+      <div class="detail-card">
+        <img [src]="char.image" [alt]="char.name">
+        <div class="detail-info">
+          <h1>{{ char.name }}</h1>
+          <p class="description">{{ char.description }}</p>
+        </div>
+      </div>
+    </div>
+
+  } @else {
+    <h2>Personnages Dragon Ball</h2>
+    <div class="grid">
+      @for (char of characters(); track char.id) {
+        <div class="card" (click)="selectCharacter(char)">
+          <img [src]="char.image" [alt]="char.name">
+          <div class="info">
+            <h3>{{ char.name }}</h3>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+</div>
