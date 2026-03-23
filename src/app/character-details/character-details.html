@@ -1,0 +1,34 @@
+<section class="details-page">
+  <a class="back-link" [routerLink]="['/characters']">Retour a la liste</a>
+
+  @if (loading()) {
+    <p class="state-message">Chargement des details...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  @if (character(); as selectedCharacter) {
+    <article class="details-card">
+      <img [src]="selectedCharacter.image" [alt]="selectedCharacter.name" />
+
+      <div class="details-content">
+        <h2>{{ selectedCharacter.name }}</h2>
+        <p><strong>Race:</strong> {{ selectedCharacter.race }}</p>
+        <p><strong>Genre:</strong> {{ selectedCharacter.gender }}</p>
+        <p><strong>Ki de base:</strong> {{ selectedCharacter.ki }}</p>
+        <p><strong>Ki max:</strong> {{ selectedCharacter.maxKi }}</p>
+        <p><strong>Affiliation:</strong> {{ selectedCharacter.affiliation }}</p>
+
+        <p class="description">{{ selectedCharacter.description }}</p>
+
+        @if (selectedCharacter.originPlanet) {
+          <p><strong>Planete d'origine:</strong> {{ selectedCharacter.originPlanet.name }}</p>
+        }
+
+        <p><strong>Transformations:</strong> {{ selectedCharacter.transformations.length }}</p>
+      </div>
+    </article>
+  }
+</section>

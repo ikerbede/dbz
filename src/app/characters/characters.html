@@ -1,0 +1,28 @@
+<section class="characters-page">
+  <app-filters (filterChange)="onFilterChange($event)" />
+
+  @if (loading()) {
+    <p class="state-message">Chargement des personnages...</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  @if (!loading() && !errorMessage() && filteredCharacters().length === 0) {
+    <p class="state-message">Aucun personnage ne correspond a ce filtre.</p>
+  }
+
+  <section class="cards-grid">
+    @for (character of filteredCharacters(); track character.id) {
+      <article class="character-card" [routerLink]="['/characters', character.id]">
+        <img [src]="character.image" [alt]="character.name" loading="lazy" />
+        <div class="card-content">
+          <h2>{{ character.name }}</h2>
+          <p>{{ character.race }} - {{ character.gender }}</p>
+          <p>Affiliation: {{ character.affiliation }}</p>
+        </div>
+      </article>
+    }
+  </section>
+</section>

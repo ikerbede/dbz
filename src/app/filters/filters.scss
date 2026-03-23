@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #f0b25a;
+  border-radius: 10px;
+  background: #fffdf9;
+}

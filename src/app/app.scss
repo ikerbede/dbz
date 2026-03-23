@@ -1,0 +1,29 @@
+:host {
+	display: block;
+	min-height: 100vh;
+	background: radial-gradient(circle at top, #fff8e7 0%, #ffe7bf 45%, #ffd28a 100%);
+}
+
+.app-shell {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 1.25rem;
+	box-sizing: border-box;
+}
+
+.toolbar {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin-bottom: 1rem;
+}
+
+.toolbar h1 {
+	margin: 0;
+	font-size: clamp(1.7rem, 4vw, 2.3rem);
+}
+
+.toolbar p {
+	margin: 0;
+	color: #8a3b00;
+}
