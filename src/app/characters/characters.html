@@ -1,0 +1,14 @@
+<section>
+    <div class="characters-grid">
+      @for (character of characters(); track character.id) {
+        <article class="character-card">
+          <img [src]="character.image" [alt]="character.name" width="150" />
+          <h2>{{ character.name }}</h2>
+          <p><strong>Race:</strong> {{ character.race }}</p>
+          <p><strong>Ki:</strong> {{ character.ki }}</p>
+          <p><strong>Total Ki:</strong> {{ character.maxKi }}</p>
+          <p><strong>Afiliation:</strong> {{ character.affiliation }}</p>
+        </article>
+      }
+  </div>
+</section>
