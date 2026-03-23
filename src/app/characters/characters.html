@@ -1,0 +1,48 @@
+<div class="container">
+
+    @if (selectedCharacter(); as char) {
+      <div class="detail-view">
+        <button class="back-btn" (click)="backToList()">← Retour</button>
+        <div class="detail-card">
+          <div class="detail-image-wrap">
+            <img [src]="char.image" [alt]="char.name" />
+          </div>
+          <div class="detail-info">
+            <h1>{{ char.name }}</h1>
+            <div class="badges">
+              <span class="badge">{{ char.race }}</span>
+              <span class="badge">{{ char.gender }}</span>
+              <span class="badge accent">{{ char.affiliation }}</span>
+            </div>
+            <div class="ki-row">
+              <div class="ki-box">
+                <span class="ki-label">KI</span>
+                <span class="ki-value">{{ char.ki }}</span>
+              </div>
+              <div class="ki-box">
+                <span class="ki-label">MAX KI</span>
+                <span class="ki-value">{{ char.maxKi }}</span>
+              </div>
+            </div>
+            <p class="description">{{ char.description }}</p>
+          </div>
+        </div>
+      </div>
+  
+    } @else {
+      <div class="grid">
+        @for (char of characters(); track char.id) {
+          <div class="card" (click)="selectCharacter(char)">
+            <div class="card-img-wrap">
+              <img [src]="char.image" [alt]="char.name" />
+            </div>
+            <div class="card-info">
+              <h3>{{ char.name }}</h3>
+              <span class="card-race">{{ char.race }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  
+  </div>
