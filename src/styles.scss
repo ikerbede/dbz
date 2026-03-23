@@ -1,1 +1,13 @@
-/* You can add global styles to this file, and also import other style files */
+/* Seul le css est generer par ia car je ne suis mauvais en design */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fafafa;
+  color: #1a1a1a;
+}

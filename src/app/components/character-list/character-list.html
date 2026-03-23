@@ -1,0 +1,21 @@
+@if (loading()) {
+  <div class="loading">Chargement...</div>
+}
+
+@if (!loading() && characters().length > 0) {
+  <div class="grid">
+    @for (character of characters(); track character.id) {
+      <app-character-card [character]="character" />
+    }
+  </div>
+
+  <nav class="pagination">
+    <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">
+      Precedent
+    </button>
+    <span class="page-info">{{ currentPage() }} / {{ totalPages() }}</span>
+    <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
+      Suivant
+    </button>
+  </nav>
+}

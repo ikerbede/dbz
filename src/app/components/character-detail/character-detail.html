@@ -1,0 +1,72 @@
+<a routerLink="/" class="back-link">Retour</a>
+
+@if (loading()) {
+  <div class="loading">Chargement...</div>
+}
+
+@if (character(); as c) {
+  <div class="detail">
+    <div class="detail-header">
+      <div class="detail-image">
+        <img [src]="c.image" [alt]="c.name" />
+      </div>
+      <div class="detail-info">
+        <h2>{{ c.name }}</h2>
+        <dl class="stats">
+          <div>
+            <dt>Race</dt>
+            <dd>{{ c.race }}</dd>
+          </div>
+          <div>
+            <dt>Genre</dt>
+            <dd>{{ c.gender }}</dd>
+          </div>
+          <div>
+            <dt>Ki</dt>
+            <dd>{{ c.ki }}</dd>
+          </div>
+          <div>
+            <dt>Ki max</dt>
+            <dd>{{ c.maxKi }}</dd>
+          </div>
+          <div>
+            <dt>Affiliation</dt>
+            <dd>{{ c.affiliation }}</dd>
+          </div>
+        </dl>
+        <p class="description">{{ c.description }}</p>
+      </div>
+    </div>
+
+    @if (c.originPlanet) {
+      <section class="section">
+        <h3>Planete d'origine</h3>
+        <div class="planet">
+          <img [src]="c.originPlanet.image" [alt]="c.originPlanet.name" class="planet-image" />
+          <div>
+            <strong>{{ c.originPlanet.name }}</strong>
+            @if (c.originPlanet.isDestroyed) {
+              <span class="destroyed">Detruite</span>
+            }
+            <p>{{ c.originPlanet.description }}</p>
+          </div>
+        </div>
+      </section>
+    }
+
+    @if (c.transformations.length > 0) {
+      <section class="section">
+        <h3>Transformations</h3>
+        <div class="transformations">
+          @for (t of c.transformations; track t.id) {
+            <div class="transformation">
+              <img [src]="t.image" [alt]="t.name" />
+              <strong>{{ t.name }}</strong>
+              <span class="t-ki">Ki: {{ t.ki }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+}

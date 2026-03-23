@@ -1,0 +1,19 @@
+/* Seul le css est generer par ia car je ne suis mauvais en design */
+.app-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #fff;
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+}
+
+.app-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
