@@ -1,1 +1,8 @@
-<h1>Dragon Ball Z</h1>
+@if (personnages().length) {
+<app-personnages [personnages]="personnages()" />
+} @else {
+<section class="conteneur-chargement">
+  <p>Chargement des personnages...</p>
+  <p>Peut-être que les personnages ne veulent pas être affichés aujourd'hui :)</p>
+</section>
+}

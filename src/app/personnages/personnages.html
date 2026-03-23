@@ -1,0 +1,17 @@
+<section class="grille-personnages">
+  @for (personnage of personnages(); track personnage.id) {
+  <div class="carte-personnage">
+    <div class="carte-image">
+      <img [src]="personnage.image" [alt]="personnage.name" />
+    </div>
+    <div class="carte-infos">
+      <h2>{{ personnage.name }}</h2>
+      <p class="race-genre">{{ personnage.race }} - {{ personnage.gender }}</p>
+      <p class="stat"><span class="libelle">Base KI:</span> <span class="valeur">{{ personnage.ki }}</span></p>
+      <p class="stat"><span class="libelle">Total KI:</span> <span class="valeur">{{ personnage.maxKi }}</span></p>
+      <p class="stat"><span class="libelle">Afilliation:</span> <span class="valeur">{{ personnage.affiliation }}</span>
+      </p>
+    </div>
+  </div>
+  }
+</section>
