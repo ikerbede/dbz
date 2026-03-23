@@ -1,0 +1,30 @@
+<h1>Tous les personnages de DBZ</h1>
+
+@if (characters$ | async; as characters) {
+  <div class="grid">
+    @for (char of characters; track char.id) {
+      <div class="image">
+        <img [src]="char.image" />
+      </div>
+      <div class="carte">
+        <h2>{{ char.name }}</h2>
+        <div>
+          <span>{{ char.race }}</span>
+          <span>{{ char.gender }}</span>
+        </div>
+        <p>{{ char.affiliation }}</p>
+        <div>
+          <div>
+            <span>Ki</span>
+            <span>{{ char.ki }}</span>
+          </div>
+          <div>
+            <span>Ki Max</span>
+            <span>{{ char.maxKi }}</span>
+          </div>
+        </div>
+        <p>{{ char.description }}</p>
+      </div>
+    }
+  </div>
+}
