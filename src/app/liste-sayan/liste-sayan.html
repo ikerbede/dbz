@@ -1,0 +1,20 @@
+<ul class="sayan-grid">
+    @for (sayan of sayans$ | async; track sayan.id) { 
+        <li class="card">
+            <div class="img-wrapper">
+                <img [src]="sayan.image" [alt]="sayan.name" />
+            </div>
+            
+            <div class="card-content">
+                <h2>{{ sayan.name }}</h2>
+                <p><strong>Race :</strong> {{ sayan.race }} ({{ sayan.gender }})</p>
+                <p><strong>Ki :</strong> {{ sayan.ki }}</p>
+                <p><strong>Ki Max :</strong> {{ sayan.maxKi }}</p>
+                <p><strong>Affiliation :</strong> {{ sayan.affiliation }}</p>
+                
+            </div>
+        </li>
+    }
+</ul>
+<button (click)="decrement()"> Previous Page </button>
+<button (click)="increment()"> Next Page </button>
