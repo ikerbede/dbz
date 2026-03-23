@@ -1,0 +1,16 @@
+<section class="personnage-list-container">
+  <ul>
+    @for (personnage of personnages(); track personnage.id) {
+      <li [class.active]="personnage.id === selectedPersonnage()?.id" (click)="showDetails(personnage)">
+        <p>{{ personnage.name }}</p>
+        <p>{{ personnage.ki }}</p>
+        <p>{{ personnage.affiliation }}</p>
+      </li>
+    }
+  </ul>
+</section>
+<section class="selected-personnage-container">
+  @if (selectedPersonnage(); as selectedPersonnage) {
+    <app-personnages-details [personnage]="selectedPersonnage"></app-personnages-details>
+  }
+</section>

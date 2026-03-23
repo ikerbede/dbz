@@ -1,1 +1,10 @@
-<h1>Dragon Ball Z</h1>
+<section class="toolbar">
+  <h1>Personnages de Dragon Ball Z</h1>
+</section>
+@if (personnages().length) {
+  <app-personnages [personnages]="personnages()" />
+} @else {
+  <section class="no-results-container">
+    <p>Aucune correspondance trouvée</p>
+  </section>
+}

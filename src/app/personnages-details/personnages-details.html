@@ -1,0 +1,16 @@
+@if (personnage$ | async; as personnage) {
+  <div class="detail-card">
+    @if (personnage.image) {
+      <img [src]="personnage.image" [alt]="personnage.name" />
+    }
+    <h1>{{ personnage.name }}</h1>
+    <p [innerHtml]="personnage.description"></p>
+    <p><strong>Ki:</strong> {{ personnage.ki }}</p>
+    <p><strong>Max Ki:</strong> {{ personnage.maxKi }}</p>
+    <p><strong>Race:</strong> {{ personnage.race }}</p>
+    <p><strong>Genre:</strong> {{ personnage.gender }}</p>
+    <p><strong>Affiliation:</strong> {{ personnage.affiliation }}</p>
+  </div>
+} @else {
+  <p class="loading">Chargement des détails…</p>
+}
