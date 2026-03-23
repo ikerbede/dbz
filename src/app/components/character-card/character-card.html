@@ -1,0 +1,36 @@
+<div class="card">
+  <div class="card-image-wrapper">
+    <img
+      [src]="character().image"
+      [alt]="character().name"
+      class="card-image"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+    <div class="card-image-overlay"></div>
+  </div>
+
+  <div class="card-body">
+    <h2 class="card-name">{{ character().name }}</h2>
+    <p class="card-race">
+      <span class="race-badge">{{ character().race }}</span>
+      <span class="separator">·</span>
+      <span class="gender-badge">{{ character().gender }}</span>
+    </p>
+
+    <div class="card-stats">
+      <div class="stat-row">
+        <span class="stat-label">Base KI:</span>
+        <span class="stat-value">{{ character().ki }}</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Total KI:</span>
+        <span class="stat-value">{{ character().maxKi }}</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Affiliation:</span>
+        <span class="stat-value affiliation">{{ character().affiliation }}</span>
+      </div>
+    </div>
+  </div>
+</div>

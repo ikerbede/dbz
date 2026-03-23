@@ -1,0 +1,113 @@
+<section class="characters-section">
+  <header class="page-header">
+    <div class="header-content">
+      <div class="logo-area">
+        <div class="dragon-ball-logo">
+          <span class="logo-icon">&#9733;</span>
+          <div class="logo-text">
+            <span class="logo-title">Dragon Ball</span>
+            <span class="logo-sub">Character Database</span>
+          </div>
+        </div>
+      </div>
+      @if (meta()) {
+        <div class="header-stats">
+          <span class="stat-chip">{{ meta()!.totalItems }} Characters</span>
+          <span class="stat-chip">Page {{ meta()!.currentPage }} / {{ meta()!.totalPages }}</span>
+        </div>
+      }
+    </div>
+  </header>
+
+  <div class="search-bar-wrapper">
+    <div class="search-bar">
+      <span class="search-icon">&#128269;</span>
+      <input
+        id="search-input"
+        type="text"
+        class="search-input"
+        placeholder="Search a character..."
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+      />
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-grid">
+      @for (i of skeletonArray; track $index) {
+        <div class="skeleton-card">
+          <div class="skeleton-img"></div>
+          <div class="skeleton-body">
+            <div class="skeleton-line wide"></div>
+            <div class="skeleton-line medium"></div>
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line medium"></div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (charactersResource.error() && !isLoading()) {
+    <div class="error-state">
+      <span class="error-icon">&#9888;</span>
+      <p>Could not load characters. Please try again.</p>
+      <button class="retry-btn" (click)="retry()">Retry</button>
+    </div>
+  }
+
+  @if (!isLoading() && !charactersResource.error()) {
+    <div class="characters-grid">
+      @for (character of filteredCharacters(); track character.id) {
+        <app-character-card [character]="character" />
+      }
+    </div>
+
+    @if (filteredCharacters().length === 0) {
+      <div class="empty-state">
+        <span class="empty-icon">&#128123;</span>
+        <p>No character found for "<strong>{{ searchTerm() }}</strong>"</p>
+      </div>
+    }
+  }
+
+  @if (meta() && !isLoading() && !charactersResource.error() && filteredCharacters().length > 0) {
+    <nav class="pagination">
+      <button
+        id="prev-page-btn"
+        class="page-btn"
+        [disabled]="currentPage() === 1"
+        (click)="goToPage(currentPage() - 1)"
+        aria-label="Previous page"
+      >
+        &#8249;
+      </button>
+
+      <div class="page-numbers">
+        @for (page of pageNumbers(); track page) {
+          <button
+            class="page-btn"
+            [class.active]="page === currentPage()"
+            [class.ellipsis]="page === -1"
+            [disabled]="page === -1"
+            (click)="page !== -1 && goToPage(page)"
+            [attr.id]="page !== -1 ? 'page-btn-' + page : null"
+          >
+            {{ page === -1 ? '…' : page }}
+          </button>
+        }
+      </div>
+
+      <button
+        id="next-page-btn"
+        class="page-btn"
+        [disabled]="meta() && currentPage() === meta()!.totalPages"
+        (click)="goToPage(currentPage() + 1)"
+        aria-label="Next page"
+      >
+        &#8250;
+      </button>
+    </nav>
+  }
+</section>
