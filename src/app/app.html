@@ -1,1 +1,6 @@
-<h1>Dragon Ball Z</h1>
+<header>
+  <h1>Dragon Ball API Visualizer</h1>
+</header>
+
+<app-filters (filterChange)="currentSearchTerm.set($event)"></app-filters>
+<app-personnages [searchTerm]="currentSearchTerm()"></app-personnages>

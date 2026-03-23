@@ -1,0 +1,36 @@
+@if (personnage(); as p) {
+  <div class="details-card">
+    <img [src]="p.image" [alt]="p.name" class="main-image" />
+    <h2>{{ p.name }}</h2>
+    
+    <div class="info-badges">
+      <span>{{ p.race }}</span>
+      <span>{{ p.gender }}</span>
+    </div>
+    
+    <p><strong>Ki:</strong> {{ p.ki }} | <strong>Max Ki:</strong> {{ p.maxKi }}</p>
+    <p class="description">{{ p.description }}</p>
+
+    @if (p.originPlanet) {
+      <div class="planet-card">
+        <h3>Planète : {{ p.originPlanet.name }}</h3>
+        <p>{{ p.originPlanet.description }}</p>
+      </div>
+    }
+
+    @if (p.transformations && p.transformations.length > 0) {
+      <h3>Transformations</h3>
+      <div class="transformations-list">
+        @for (transfo of p.transformations; track transfo.name) {
+          <div class="transfo-card">
+            <img [src]="transfo.image" [alt]="transfo.name" />
+            <p>{{ transfo.name }}</p>
+            <small>Ki: {{ transfo.ki }}</small>
+          </div>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <p class="placeholder">Sélectionnez un personnage pour analyser son niveau.</p>
+}

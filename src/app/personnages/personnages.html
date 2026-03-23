@@ -1,0 +1,22 @@
+<div class="layout">
+  <div class="list-pane">
+    @for (p of filteredPersonnages(); track p.id) {
+      <div 
+        class="list-item" 
+        [class.active]="selectedPersonnage()?.id === p.id"
+        (click)="selectedPersonnage.set(p)">
+        
+        <img [src]="p.image" [alt]="p.name" />
+        <div class="info">
+          <strong>{{ p.name }}</strong><br>
+          <small>{{ p.race }}</small>
+        </div>
+        
+      </div>
+    }
+  </div>
+
+  <div class="details-pane">
+    <app-personnage-details [personnage]="selectedPersonnage()"></app-personnage-details>
+  </div>
+</div>
