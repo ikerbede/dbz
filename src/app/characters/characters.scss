@@ -1,0 +1,58 @@
+.grille-personnages {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 3rem;
+	padding: 1rem 1rem 2rem;
+}
+
+.carte-personnage {
+	border-radius: 10px;
+	background: #3f444f;
+	box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+	transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.carte-personnage:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 14px 28px rgb(0 0 0 / 35%);
+	background: #474d59;
+}
+
+.corps-personnage {
+	padding: 0.75rem 0.9rem 0.95rem;
+	color: #ffffff;
+}
+
+.carte-personnage h2 {
+	margin: 0;
+	font-size: 2rem;
+	line-height: 1.05;
+}
+
+.image-personnage {
+	width: 100%;
+	height: 240px;
+	object-fit: contain;
+	object-position: center;
+	background: #d0d2d5;
+}
+
+.carte-personnage p {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.carte-personnage strong {
+	font-weight: 800;
+}
+
+.texte-accentue {
+	color: #ffc531;
+	margin-bottom: 0.35rem;
+}
+
+

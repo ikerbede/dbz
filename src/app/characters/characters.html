@@ -1,0 +1,19 @@
+<section class="grille-personnages">
+    @for (character of characters(); track character.id) {
+        <article class="carte-personnage">
+            <img [src]="character.image" [alt]="character.name" class="image-personnage" />
+
+            <div class="corps-personnage">
+                <h2>{{ character.name }}</h2>
+                <p class="texte-accentue">{{ character.race }} - {{ character.gender }}</p>
+                <p><strong>Base KI:</strong></p>
+                <p class="texte-accentue">{{ character.ki }}</p>
+                <p><strong>Total KI:</strong></p>
+                <p class="texte-accentue">{{ character.maxKi }}</p>
+                <p><strong>Affiliation:</strong></p>
+                <p class="texte-accentue">{{ character.affiliation }}</p>
+            </div>
+        </article>
+        
+    }
+</section>

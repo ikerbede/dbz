@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background: linear-gradient(180deg, #2b303b 0%, #242a36 100%);
+	color: #ffffff;
+}
+
+.titre-page {
+	margin: 0;
+	padding: 0.85rem 1rem 1.2rem;
+	text-align: center;
+	color: #ffc531;
+	font-size: clamp(2rem, 5vw, 3.2rem);
+	line-height: 1.05;
+}
