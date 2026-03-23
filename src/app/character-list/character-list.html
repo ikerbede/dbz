@@ -1,0 +1,5 @@
+<div class="grid">
+  @for (character of characters(); track character.id) {
+    <app-character-card [character]="character" />
+  }
+</div>
