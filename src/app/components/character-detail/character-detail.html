@@ -1,0 +1,42 @@
+@if (loading()) {
+  <p class="loading">Chargement...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (character()) {
+  <div class="character-detail">
+    <a [routerLink]="['/characters']" class="back-link">← Retour à la liste</a>
+
+    <div class="detail-card">
+      <img [src]="character()!.image" [alt]="character()!.name" />
+
+      <div class="detail-info">
+        <h2>{{ character()!.name }}</h2>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Race</span>
+            <span>{{ character()!.race }}</span>
+          </div>
+          <div class="stat">
+            <span class="label">Genre</span>
+            <span>{{ character()!.gender }}</span>
+          </div>
+          <div class="stat">
+            <span class="label">Ki</span>
+            <span>{{ character()!.ki }}</span>
+          </div>
+          <div class="stat">
+            <span class="label">Ki Maximum</span>
+            <span>{{ character()!.maxKi }}</span>
+          </div>
+          <div class="stat">
+            <span class="label">Affiliation</span>
+            <span>{{ character()!.affiliation }}</span>
+          </div>
+        </div>
+
+        <p class="description">{{ character()!.description }}</p>
+      </div>
+    </div>
+  </div>
+}
